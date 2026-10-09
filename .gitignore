@@ -1,0 +1,52 @@
+# =================================================================
+# PROJECT-SPECIFIC VECTOR DATABASES & TELEMETRY LOGS
+# =================================================================
+# Ignore your local Chroma database caches to avoid binary array tracking
+kumon_reading_vector_db/
+safety_vector_db/
+tax_legal_vector_db/
+
+# Optional: Ignore raw data input folders if you do not want to upload PDFs
+# kumon_reading_materials/
+
+# Optional: Ignore localized CSV metrics sheets if they contain private session data
+# *.csv
+
+# =================================================================
+# PYTHON ENVIRONMENT & CACHE FILES
+# =================================================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Local Virtual Environments (Pipenv, venv, conda, etc.)
+.venv/
+venv/
+ENV/
+env/
+ActiveState.venv/
+
+# Streamlit specific local configuration caches
+.streamlit/
+
+# =================================================================
+# OPERATING SYSTEM SPECIFIC FILES
+# =================================================================
+# Windows system thumbnail caches
+Thumbs.db
+desktop.ini
+
+# macOS system folder attribute databases
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# =================================================================
+# SECURITY & SECURITY CREDENTIALS
+# =================================================================
+# Prevent accidental leaks of private API keys or environment parameters
+.env
+.env.local
+.env.*
