@@ -103,7 +103,7 @@ qa_prompt = ChatPromptTemplate.from_messages([
 # 3. Streamlit Interface & Visual Dashboard Setup
 # ==========================================
 st.set_page_config(page_title="AI Reading Comprehension Companion", page_icon="📖", layout="wide")
-st.title("📖 AI Reading Comprehension Assistant (Kumon Framework)")
+st.title("📖 Reading Comprehension AI (RCAI)")
 st.caption("Final Production Deployment: Interactive Educational HCI Visual Dashboard with LCEL Chains.")
 
 def render_visualization_dashboard():
