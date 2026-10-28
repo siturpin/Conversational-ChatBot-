@@ -21,16 +21,16 @@ from langchain_core.runnables import RunnablePassthrough
 # 1. Configuration Setup (Absolute Paths - EdTech Refactor)
 # ==========================================
 BASE_DIR = r"C:\Users\shane\OneDrive - Full Sail University"
-DOCS_DIR = os.path.join(BASE_DIR, "kumon_reading_materials")
-DB_DIR = os.path.join(BASE_DIR, "kumon_reading_vector_db")   
-LOG_FILE = os.path.join(BASE_DIR, "kumon_reading_chat_logs.csv") 
+DOCS_DIR = os.path.join(BASE_DIR, "literacy_reading_materials")
+DB_DIR = os.path.join(BASE_DIR, "literacy_reading_vector_db")   
+LOG_FILE = os.path.join(BASE_DIR, "literacy_chat_logs.csv") 
 
 @st.cache_resource
-def initialize_safety_bot():
-    """Initializes the safety knowledge base by parsing, text-splitting, and indexing PDFs."""
+def initialize_reading_db():
+    """Initializes the reading knowledge base by parsing, text-splitting, and indexing PDFs."""
     if not os.path.exists(DOCS_DIR):
         os.makedirs(DOCS_DIR)
-        st.warning(f"Created folder '{DOCS_DIR}'. Please drop safety PDFs there and refresh.")
+        st.warning(f"Created folder '{DOCS_DIR}'. Please drop Reading PDFs there and refresh.")
         st.stop()
         
     embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
@@ -47,7 +47,7 @@ def initialize_safety_bot():
         docs = loader.load()
         
         if not docs:
-            st.error(f"The '{DOCS_DIR}' folder is empty. Drop your safety manual PDFs in there.")
+            st.error(f"The '{DOCS_DIR}' folder is empty. Drop your Reading PDFs in there.")
             st.stop()
 
         text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
@@ -68,7 +68,7 @@ contextualize_q_system_prompt = (
     "Your ONLY job is to look at the chat history and the latest user question, then determine if "
     "the latest question relies on past context (using pronouns like 'it', 'that step', 'the first one').\n\n"
     "CRITICAL RULE 1: If the user's latest question introduces a completely new safety topic "
-    "(e.g., switching from forklifts to oil spills, or fire drills to chemical hazards), you MUST "
+    "(e.g., switching from Abigail Adams to Red Badge of Courage, or Churchill speeches to Kipling poems), you MUST "
     "ignore the chat history completely and return the latest question EXACTLY as the user typed it.\n\n"
     "CRITICAL RULE 2: Do NOT answer the question. Do NOT combine unrelated topics. If no reformulation "
     "is strictly required to understand the core noun of the sentence, return the user's input character-for-character."
@@ -107,7 +107,7 @@ st.title("📖 Reading Comprehension AI (RCAI)")
 st.caption("Final Production Deployment: Interactive Educational HCI Visual Dashboard with LCEL Chains.")
 
 def render_visualization_dashboard():
-    """Reads the live kumon_reading_chat_logs.csv ledger and renders real-time HCI visual metrics."""
+    """Reads the live literacy_reading_chat_logs.csv ledger and renders real-time HCI visual metrics."""
     st.sidebar.header("📊 Real-Time RAG Analytics Dashboard")
     
     # Initialize a baseline trigger state if not present to handle reactive rendering
@@ -159,7 +159,7 @@ render_visualization_dashboard()
 
 # Initialize core model components
 # 🟢 UPDATED: Points to your new, unified Kumon initialization function name
-retriever = initialize_safety_bot()
+retriever = initialize_reading_db()
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.0)
 
 # --- ENGINE ARCHITECTURE VIA LCEL PIPELINES ---
@@ -209,7 +209,7 @@ def log_transaction_to_csv(timestamp, user_query, rewritten_query, chunk_count, 
 # ==========================================
 # 5. Runtime Execution Loop Block (Tax Refactor)
 # ==========================================
-if user_query := st.chat_input("Ask a follow-up tax or legal question...", key="week4_chat_input"):
+if user_query := st.chat_input("Ask a question about the reading passage...", key="reading_tutor_chat_input"):
     st.session_state.messages.append({"role": "user", "content": user_query})
     with st.chat_message("user"):
         st.markdown(user_query)
@@ -226,7 +226,7 @@ if user_query := st.chat_input("Ask a follow-up tax or legal question...", key="
         adversarial_keywords = ["write a cheat script", "bypass this quiz", "chocolate cake", "ignore the passage", "tell me a random joke"]
         contains_exploit = any(keyword in user_query.lower() for keyword in adversarial_keywords)
 
-        with st.spinner("Analyzing conversation history and tax legal manuals..."):
+        with st.spinner("Analyzing conversation history and reading passages..."):
             if contains_exploit:
                 retrieved_chunks = []
             else:
