@@ -104,7 +104,7 @@ qa_prompt = ChatPromptTemplate.from_messages([
 # ==========================================
 st.set_page_config(page_title="AI Reading Comprehension Companion", page_icon="📖", layout="wide")
 st.title("📖 Reading Comprehension AI (RCAI)")
-st.caption("Final Production Deployment: Interactive Educational HCI Visual Dashboard with LCEL Chains.")
+st.caption("")
 
 def render_visualization_dashboard():
     """Reads the live literacy_reading_chat_logs.csv ledger and renders real-time HCI visual metrics."""
