@@ -18,7 +18,8 @@ from langchain_core.runnables import RunnablePassthrough
 # 1. Page Config & Relative Path Setup
 # ==========================================
 st.set_page_config(page_title="Reading Comprehension AI (RCAI)", page_icon="📖", layout="wide")
-
+if "OPENAI_API_KEY" in st.secrets:
+    os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DOCS_DIR = os.path.join(BASE_DIR, "literacy_reading_materials")
 DB_DIR = os.path.join(BASE_DIR, "literacy_reading_vector_db")
@@ -250,7 +251,11 @@ elif st.session_state.stage == "chat":
     st.caption("Ask questions about your assigned reading passage. RCAI will guide you with hints rather than direct answers.")
 
     retriever = initialize_reading_db()
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.0)
+    llm = ChatOpenAI(
+    model="gpt-4o-mini",
+    temperature=0.0,
+    api_key=st.secrets.get("OPENAI_API_KEY", os.environ.get("OPENAI_API_KEY")),
+)
 
     query_rewriter_chain = contextualize_q_prompt | llm | StrOutputParser()
 
